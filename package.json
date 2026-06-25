@@ -1,0 +1,9 @@
+{
+  "name": "maison-cacao",
+  "version": "1.0.0",
+  "description": "Maison Cacao luxury chocolate store",
+  "scripts": {
+    "dev": "npx serve . -p 3000 --no-clipboard",
+    "start": "npx serve . -p 3000 --no-clipboard"
+  }
+}

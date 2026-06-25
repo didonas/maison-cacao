@@ -1,0 +1,50 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Collections | Maison Cacao</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css?v=16" />
+  </head>
+  <body data-start-route="collections">
+
+    <!-- Custom luxury cursor -->
+    <div class="cursor-ring" id="cursor-ring"></div>
+    <div class="cursor-dot"  id="cursor-dot"></div>
+
+    <!-- Chocolate Drip Navigation Transition -->
+    <div class="chocolate-transition" data-chocolate-transition>
+      <canvas data-transition-canvas></canvas>
+    </div>
+
+    <!-- Product Detail Modal -->
+    <div class="modal-backdrop" id="modal-backdrop">
+      <div class="modal-panel" id="modal-panel">
+        <button class="modal-close" id="modal-close" aria-label="Close">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+        <div class="modal-body" id="modal-body"></div>
+      </div>
+    </div>
+
+    <!-- App Root -->
+    <div id="root">
+      <main class="fallback"><h1>Maison Cacao</h1><p>Loading collections…</p></main>
+    </div>
+
+    <script src="app.js?v=5" defer></script>
+
+    <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/"
+      }
+    }
+    </script>
+    <script type="module" src="webgl-chocolate.js?v=2"></script>
+  </body>
+</html>

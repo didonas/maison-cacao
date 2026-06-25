@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test - Maison Cacao</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background: #fdf6ea;
+        }
+        .test-box {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 600px;
+            margin: 0 auto;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        h1 { color: #100608; margin-top: 0; }
+        .status { padding: 10px; border-radius: 5px; margin: 10px 0; }
+        .success { background: #d4edda; color: #155724; }
+        .error { background: #f8d7da; color: #721c24; }
+        button {
+            background: #c9a040;
+            color: #100608;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover { background: #e8c870; }
+    </style>
+</head>
+<body>
+    <div class="test-box">
+        <h1>🍫 Maison Cacao - Test Page</h1>
+        
+        <div id="status"></div>
+        
+        <h3>Browser Console Check:</h3>
+        <p>Open the browser console (F12) to see error messages.</p>
+        
+        <h3>Tests:</h3>
+        <button onclick="testFetch()">Test Fetch Files</button>
+        <button onclick="testThreeJS()">Test Three.js Load</button>
+        <button onclick="window.location.href='index.html'">Go to Main Site</button>
+        
+        <div id="results"></div>
+    </div>
+
+    <script>
+        const status = document.getElementById('status');
+        const results = document.getElementById('results');
+        
+        function log(msg, type = 'success') {
+            const div = document.createElement('div');
+            div.className = `status ${type}`;
+            div.textContent = msg;
+            results.appendChild(div);
+            console.log(msg);
+        }
+
+        async function testFetch() {
+            results.innerHTML = '';
+            log('Testing file access...');
+            
+            try {
+                const appResp = await fetch('app.js?v=6');
+                log(`✓ app.js: ${appResp.status} - ${appResp.statusText}`);
+                
+                const styleResp = await fetch('styles.css?v=17');
+                log(`✓ styles.css: ${styleResp.status} - ${styleResp.statusText}`);
+                
+                const webglResp = await fetch('webgl-chocolate.js?v=4');
+                log(`✓ webgl-chocolate.js: ${webglResp.status} - ${webglResp.statusText}`);
+                
+                log('All files accessible! ✓', 'success');
+            } catch (err) {
+                log(`Error: ${err.message}`, 'error');
+            }
+        }
+
+        async function testThreeJS() {
+            results.innerHTML = '';
+            log('Testing Three.js module import...');
+            
+            try {
+                const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js');
+                log('✓ Three.js loaded successfully!');
+                log(`THREE.REVISION: ${THREE.REVISION}`);
+            } catch (err) {
+                log(`Error loading Three.js: ${err.message}`, 'error');
+            }
+        }
+
+        // Auto-run on load
+        window.addEventListener('load', () => {
+            status.innerHTML = '<div class="status success">✓ Test page loaded successfully!</div>';
+            log('Page initialized');
+            log(`Current URL: ${window.location.href}`);
+        });
+    </script>
+</body>
+</html>

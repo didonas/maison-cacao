@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍫 Chocolate Flow Test</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #fdf6ea;
+            padding: 40px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            color: #100608;
+            margin-bottom: 40px;
+        }
+        .demo {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        .box {
+            border: 3px solid #c9a040;
+            border-radius: 10px;
+            padding: 20px;
+            background: white;
+            text-align: center;
+        }
+        .box h2 {
+            margin-top: 0;
+            font-size: 18px;
+        }
+        .wrong h2 { color: #ff4444; }
+        .correct h2 { color: #00cc66; }
+        .animation-demo {
+            position: relative;
+            height: 300px;
+            background: #f0f0f0;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+        .chocolate-layer {
+            position: absolute;
+            left: 0;
+            right: 0;
+            background: linear-gradient(180deg, #2a0f0d 0%, #3a1511 100%);
+            transition: none;
+        }
+        .wrong .chocolate-layer {
+            bottom: 0;
+            animation: wrongFlow 2s ease-in-out infinite;
+        }
+        .correct .chocolate-layer {
+            top: 0;
+            animation: correctFlow 2s ease-in-out infinite;
+        }
+        @keyframes wrongFlow {
+            0%, 100% { height: 0%; }
+            50% { height: 100%; }
+        }
+        @keyframes correctFlow {
+            0%, 100% { height: 0%; }
+            50% { height: 100%; }
+        }
+        .label {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-weight: bold;
+            color: #666;
+            z-index: 1;
+        }
+        .arrow {
+            font-size: 40px;
+            margin: 10px 0;
+        }
+        .wrong .arrow { color: #ff4444; }
+        .correct .arrow { color: #00cc66; }
+        .info {
+            background: #100608;
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+        .info h3 {
+            color: #c9a040;
+            margin-top: 0;
+        }
+        button {
+            display: block;
+            margin: 30px auto;
+            padding: 15px 40px;
+            background: #c9a040;
+            color: #100608;
+            border: none;
+            border-radius: 25px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        button:hover {
+            background: #e8c870;
+            transform: scale(1.05);
+        }
+        .status {
+            text-align: center;
+            padding: 20px;
+            background: #d4edda;
+            color: #155724;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🍫 Chocolate Flow Direction Test</h1>
+        
+        <div class="status">
+            ✅ Fixed: Chocolate now drips from TOP to BOTTOM
+        </div>
+
+        <div class="demo">
+            <div class="box wrong">
+                <h2>❌ BEFORE (Wrong)</h2>
+                <div class="animation-demo">
+                    <div class="label">PAGE</div>
+                    <div class="chocolate-layer"></div>
+                </div>
+                <div class="arrow">↑</div>
+                <p><strong>Flows UPWARD</strong></p>
+                <p style="color: #ff4444;">Like chocolate defying gravity!</p>
+            </div>
+
+            <div class="box correct">
+                <h2>✅ AFTER (Correct)</h2>
+                <div class="animation-demo">
+                    <div class="label">PAGE</div>
+                    <div class="chocolate-layer"></div>
+                </div>
+                <div class="arrow">↓</div>
+                <p><strong>Drips DOWNWARD</strong></p>
+                <p style="color: #00cc66;">Like real melted chocolate!</p>
+            </div>
+        </div>
+
+        <div class="info">
+            <h3>🔧 Technical Fix</h3>
+            <p><strong>Shader Changes:</strong></p>
+            <ul>
+                <li>Edge calculation: <code>uProgress - noise</code> → <code>uProgress + noise</code></li>
+                <li>Mask logic: <code>smoothstep(high, low)</code> → <code>smoothstep(low, high)</code></li>
+                <li>Result: Chocolate covers from top downward naturally</li>
+            </ul>
+            
+            <h3>🎬 Animation Sequence</h3>
+            <ol>
+                <li>User navigates between pages</li>
+                <li>Chocolate appears at <strong>TOP</strong> of screen</li>
+                <li>Drips <strong>DOWNWARD</strong> with wavy fingers</li>
+                <li>Covers entire screen</li>
+                <li>New page loads behind chocolate</li>
+                <li>Chocolate drips away revealing new page</li>
+            </ol>
+
+            <h3>📁 Updated Files</h3>
+            <ul>
+                <li><code>webgl-chocolate.js</code> (v6)</li>
+                <li><code>index.html</code> (cache-busted)</li>
+            </ul>
+        </div>
+
+        <button onclick="window.location.href='index.html'">
+            🚀 Test Live Chocolate Drip
+        </button>
+        
+        <div style="text-align: center; color: #666; margin-top: 30px;">
+            <p>Navigate between <strong>Home</strong> and <strong>Collections</strong> to see the effect</p>
+            <p style="font-size: 14px; color: #999;">Remember to hard refresh: Ctrl + Shift + R</p>
+        </div>
+    </div>
+</body>
+</html>

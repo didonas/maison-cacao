@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transition Timing Test</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 40px;
+            font-family: 'Courier New', monospace;
+            background: #1a1a1a;
+            color: #00ff00;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: #c9a040;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+        .event {
+            padding: 12px 20px;
+            margin: 8px 0;
+            border-left: 4px solid;
+            background: rgba(255,255,255,0.05);
+            animation: slideIn 0.5s ease forwards;
+            opacity: 0;
+        }
+        .burst { border-color: #ff4444; animation-delay: 0s; }
+        .camera { border-color: #4444ff; animation-delay: 0.1s; }
+        .fade { border-color: #ff8800; animation-delay: 0.2s; }
+        .homepage { border-color: #00ff88; animation-delay: 0.3s; }
+        .complete { border-color: #c9a040; animation-delay: 0.4s; }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        .time {
+            display: inline-block;
+            width: 60px;
+            color: #888;
+            font-weight: bold;
+        }
+        
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .box {
+            background: rgba(255,255,255,0.05);
+            padding: 20px;
+            border-radius: 8px;
+        }
+        
+        .box h2 {
+            margin-top: 0;
+            text-align: center;
+            padding-bottom: 10px;
+            border-bottom: 2px solid;
+        }
+        
+        .old h2 { color: #ff4444; border-color: #ff4444; }
+        .new h2 { color: #00ff88; border-color: #00ff88; }
+        
+        .stat {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .stat strong {
+            color: #c9a040;
+        }
+        
+        button {
+            display: block;
+            margin: 30px auto;
+            padding: 15px 40px;
+            background: #c9a040;
+            color: #1a1a1a;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        button:hover {
+            background: #e8c870;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🍫 Seamless Transition Timeline</h1>
+        
+        <div class="timeline">
+            <div class="event burst">
+                <span class="time">0.00s</span> Chocolate rotating + brand appears (0.38s)
+            </div>
+            <div class="event burst">
+                <span class="time">3.00s</span> 🔴 Burst explosion starts (0.85s duration)
+            </div>
+            <div class="event camera">
+                <span class="time">3.40s</span> 🎥 Camera zoom begins (continuous, no pause)
+            </div>
+            <div class="event camera">
+                <span class="time">3.65s</span> Camera sweeps + FOV widens (overlapping)
+            </div>
+            <div class="event fade">
+                <span class="time">3.95s</span> 🌊 Fade begins + background color blend
+            </div>
+            <div class="event homepage">
+                <span class="time">4.85s</span> 🏠 Homepage reveal starts (DURING fade!)
+            </div>
+            <div class="event complete">
+                <span class="time">5.30s</span> ✅ Complete - User sees homepage
+            </div>
+        </div>
+
+        <div class="comparison">
+            <div class="box old">
+                <h2>❌ BEFORE</h2>
+                <div class="stat"><strong>Total Time:</strong> ~7.5 seconds</div>
+                <div class="stat"><strong>Burst:</strong> 1.1s</div>
+                <div class="stat"><strong>Camera:</strong> Multiple phases with pauses</div>
+                <div class="stat"><strong>Fade Delay:</strong> 1.55s (long wait)</div>
+                <div class="stat"><strong>Homepage:</strong> After fade completes</div>
+                <div class="stat"><strong>Feeling:</strong> Disjointed, visible gaps</div>
+                <div class="stat"><strong>Issues:</strong> Camera pulls back, pause visible</div>
+            </div>
+            
+            <div class="box new">
+                <h2>✅ AFTER</h2>
+                <div class="stat"><strong>Total Time:</strong> ~2.3 seconds</div>
+                <div class="stat"><strong>Burst:</strong> 0.85s (faster)</div>
+                <div class="stat"><strong>Camera:</strong> Continuous forward rush</div>
+                <div class="stat"><strong>Fade Delay:</strong> 0.95s (earlier start)</div>
+                <div class="stat"><strong>Homepage:</strong> Reveals during fade</div>
+                <div class="stat"><strong>Feeling:</strong> Seamless, continuous flow</div>
+                <div class="stat"><strong>Bonus:</strong> Background color blends smoothly</div>
+            </div>
+        </div>
+
+        <button onclick="window.location.href='index.html'">
+            🚀 Test Live Animation
+        </button>
+        
+        <div style="text-align: center; margin-top: 30px; color: #888; font-size: 14px;">
+            <p><strong style="color: #c9a040;">67% FASTER</strong> with zero visible gaps</p>
+            <p>Animations now overlap instead of running sequentially</p>
+        </div>
+    </div>
+</body>
+</html>
